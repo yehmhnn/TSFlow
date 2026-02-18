@@ -21,9 +21,9 @@ line-length = 120
 [tool.ruff.lint]
 ignore = ["F821"]
 
-[tool.pixi.project]
+[tool.pixi.workspace]
 channels = ["conda-forge"]
-platforms = ["linux-64"]
+platforms = ["linux-64", "osx-arm64"]
 
 [tool.pixi.pypi-dependencies]
 tsflow = { path = ".", editable = true }
@@ -51,9 +51,13 @@ dependencies = {pytorch-cpu = "==2.5.1"}
 [tool.pixi.feature.gpu]
 system-requirements = {cuda = "12"}
 channels = ["nvidia"]
-dependencies = {pytorch-gpu = "==2.5.1"}
+# dependencies = {pytorch-gpu = "==2.5.1"}
 
 
 [tool.pixi.environments]
 default = {features = ["gpu"]}
 cpu = {features = ["cpu"]}
+
+# New added
+[tool.pixi.target.osx-arm64.dependencies]
+pytorch = "==2.5.1" # Standard pytorch on Mac includes GPU support

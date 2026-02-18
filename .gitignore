@@ -1,0 +1,16 @@
+# Python environment and cache
+__pycache__/
+*.py[cod]
+.pixi/
+.env
+
+# Training results and logs
+.aim/
+checkpoints/
+*.ckpt
+*.log
+
+# Large Vibration Datasets (Keep these local, don't upload to GitHub)
+data/
+*.mat
+*.csv

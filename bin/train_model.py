@@ -225,8 +225,10 @@ def main(
 
     callbacks.append(checkpoint_callback)
     trainer = pl.Trainer(
-        accelerator="gpu" if torch.cuda.is_available() else None,
-        devices=[int(model_params["device"].split(":")[-1])],
+        accelerator="auto",
+        devices=1,
+        # accelerator="gpu" if torch.cuda.is_available() else None,
+        # devices=[int(model_params["device"].split(":")[-1])],
         default_root_dir=logdir,
         logger=loggers,
         enable_progress_bar=False,

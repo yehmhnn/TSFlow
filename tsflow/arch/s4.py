@@ -53,6 +53,8 @@ except ImportError:
     has_cauchy_extension = False
 
 try:  # Try pykeops
+    # Force failure to avoid Segfault on Mac
+    raise ImportError("Manually disabling KeOps for macOS compatibility")
     from pykeops.torch import Genred
 
     has_pykeops = True
@@ -84,7 +86,8 @@ try:  # Try pykeops
         z = _c2r(z)
         w = _c2r(w)
 
-        r = 2 * cauchy_mult(v, z, w, backend="GPU")
+        # r = 2 * cauchy_mult(v, z, w, backend="GPU")
+        r = 2 * cauchy_mult(v, z, w, backend="CPU") # Change GPU to CPU
         return _r2c(r)
 
     def log_vandermonde(v, x, L):

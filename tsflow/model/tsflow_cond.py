@@ -9,8 +9,9 @@ from gluonts.transform.split import InstanceSplitter
 from torchtyping import TensorType, patch_typeguard
 from typeguard import typechecked
 
-from tsflow.arch import BackboneModel
-from tsflow.arch.backbones import BackboneModelMultivariate
+# from tsflow.arch import BackboneModel
+# from tsflow.arch.backbones import BackboneModelMultivariate
+from tsflow.arch.backbones import BackboneModel
 from tsflow.model._base import PREDICTION_INPUT_NAMES, TSFlowBase
 from tsflow.utils.gaussian_process import Q0Dist
 from tsflow.utils.util import LongScaler
@@ -55,18 +56,26 @@ class TSFlowCond(TSFlowBase):
 
         target_dim = target_dim if setting == Setting.MULTIVARIATE else 1
 
-        if setting == Setting.UNIVARIATE:
-            self.backbone = BackboneModel(
-                **backbone_params,
-                num_features=num_features,
-                target_dim=target_dim,
-            )
-        else:
-            self.backbone = BackboneModelMultivariate(
-                **backbone_params,
-                num_features=num_features,
-                target_dim=target_dim,
-            )
+        # if setting == Setting.UNIVARIATE:
+        #     self.backbone = BackboneModel(
+        #         **backbone_params,
+        #         num_features=num_features,
+        #         target_dim=target_dim,
+        #     )
+        # else:
+        #     self.backbone = BackboneModelMultivariate(
+        #         **backbone_params,
+        #         num_features=num_features,
+        #         target_dim=target_dim,
+        #     )
+
+        # Both univariate and multivariate now use the same BackboneModel class
+        self.backbone = BackboneModel(
+            **backbone_params,
+            num_features=num_features,
+            target_dim=target_dim,
+        )
+
         self.ema_backbone = EMA(self.backbone, **ema_params)
         self.setting = setting
         self.guidance_scale = 0

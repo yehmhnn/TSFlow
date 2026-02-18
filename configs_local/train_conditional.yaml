@@ -24,7 +24,8 @@ model_params:
   solver: euler
   matching: random
 
-  device: cuda:0
+  # device: cuda:0
+  device: mps
   
   optimizer_params: 
     lr: 1.e-3
@@ -42,12 +43,14 @@ model_params:
 
 dataset_params:
   dataset: electricity_nips
-  num_batches_per_epoch: 128
+  # num_batches_per_epoch: 128
+  num_batches_per_epoch: 1
   batch_size: 64
 
 trainer_params:
   gradient_clip_val: .5
-  max_epochs: 400
+  # max_epochs: 400
+  max_epochs: 1
   num_sanity_val_steps: 0
 
 # Used only in callback,
